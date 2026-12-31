@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14060b" />
+  <title>For My Love ❤️ | Happy New Year 2027</title>
+  <meta name="description" content="A cinematic Happy New Year 2027 love letter and interactive romantic journey — from 28.08.2023 to Forever Yours." />
+
+  <!-- Luxury Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-intro-locked">
+  <!-- Ambient Background Layers -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--center"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="film-grain"></div>
+  </div>
+
+  <!-- Full-Screen Multi-Layer Canvas (Bokeh, Stars, Hearts, Fireworks, Lanterns) -->
+  <canvas id="cinema-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Cinema Letterbox Framing -->
+  <div class="cinema-frame cinema-frame--top" aria-hidden="true">
+    <span class="cinema-frame__tag">28 · 08 · 2023</span>
+    <span class="cinema-frame__line"></span>
+    <span class="cinema-frame__tag">FOREVER YOURS</span>
+    <span class="cinema-frame__line"></span>
+    <span class="cinema-frame__tag">01 · 01 · 2027</span>
+  </div>
+
+  <!-- Persistent Visible Music Control -->
+  <div class="audio-dock" id="audio-dock">
+    <button
+      type="button"
+      id="audio-toggle-btn"
+      class="audio-pill is-muted"
+      aria-label="Toggle romantic background music"
+      aria-pressed="false"
+    >
+      <span class="audio-pill__bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span class="audio-pill__icon" aria-hidden="true">
+        <!-- Sound On / Off SVG swapped via CSS state -->
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </span>
+      <span class="audio-pill__text" id="audio-status-label">Music Off</span>
+    </button>
+  </div>
+
+  <!-- Side Chapter Navigation Dots (Visible after entering) -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Story chapters">
+    <a href="#letter-section" class="chapter-nav__dot is-active" data-target="letter-section" title="Personal Love Letter">
+      <span class="chapter-nav__label">Love Letter</span>
+    </a>
+    <a href="#journey-section" class="chapter-nav__dot" data-target="journey-section" title="Our Journey Since 28.08.2023">
+      <span class="chapter-nav__label">Our Journey</span>
+    </a>
+    <a href="#constellation-section" class="chapter-nav__dot" data-target="constellation-section" title="Promises for 2027">
+      <span class="chapter-nav__label">2027 Promises</span>
+    </a>
+    <a href="#finale-section" class="chapter-nav__dot" data-target="finale-section" title="Happy New Year 2027 Finale">
+      <span class="chapter-nav__label">Midnight 2027</span>
+    </a>
+  </nav>
+
+  <!-- =========================================================
+       ACT I: FULL-SCREEN CINEMATIC INTRODUCTION
+  ========================================================== -->
+  <section id="intro-overlay" class="intro-scene" aria-label="Cinematic Introduction">
+    <div class="intro-scene__spotlight" aria-hidden="true"></div>
+    <div class="intro-scene__vignette" aria-hidden="true"></div>
+
+    <div class="intro-scene__content">
+      <div class="intro-monogram" aria-hidden="true">
+        <span class="intro-monogram__ornament">✦</span>
+        <span class="intro-monogram__date">A Film Of Our Forever · Since 28.08.2023</span>
+        <span class="intro-monogram__ornament">✦</span>
+      </div>
+
+      <p class="intro-dedication">For <em>My Love</em> — Welcoming 2027 Together</p>
+
+      <h1 class="intro-headline">
+        Something Special Is Waiting For You...
+      </h1>
+
+      <p class="intro-subtext">
+        Turn up your heart and step inside a midnight crafted only for you.
+      </p>
+
+      <div class="intro-actions">
+        <button type="button" id="open-surprise-btn" class="btn-luxe-cta">
+          <span class="btn-luxe-cta__glow" aria-hidden="true"></span>
+          <span class="btn-luxe-cta__shimmer" aria-hidden="true"></span>
+          <span class="btn-luxe-cta__label">Open Your Surprise ❤️</span>
+        </button>
+      </div>
+
+      <p class="intro-audio-hint">
+        <span class="intro-audio-hint__dot" aria-hidden="true"></span>
+        Romantic soundtrack begins gently when you enter
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORY EXPERIENCE (Revealed smoothly after opening)
+  ========================================================== -->
+  <main id="story-main" class="story-main" aria-hidden="true">
+
+    <!-- =======================================================
+         ACT II: PERSONAL LOVE LETTER (Interactive Envelope)
+    ======================================================== -->
+    <section id="letter-section" class="section-block letter-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Chapter I · Sealed With My Heart</span>
+          <h2 class="section-title">A Love Letter For <em>My Love</em></h2>
+          <p class="section-subtitle">
+            Before the clock welcomes 2027, break the wax seal and read every word written for you alone.
+          </p>
+        </header>
+
+        <!-- Interactive 3D Envelope Stage -->
+        <div class="envelope-stage reveal-item" id="envelope-stage">
+          <div
+            class="envelope-wrapper"
+            id="envelope-wrapper"
+            role="button"
+            tabindex="0"
+            aria-label="Open romantic love letter envelope"
+            aria-expanded="false"
+          >
+            <div class="envelope-aura" aria-hidden="true"></div>
+
+            <!-- Envelope Physical 3D Box -->
+            <div class="envelope" id="envelope">
+              <!-- Back inside lining -->
+              <div class="envelope__back"></div>
+
+              <!-- Inner warm golden pocket peeking letter -->
+              <div class="envelope__preview-card" aria-hidden="true">
+                <div class="envelope__preview-border">
+                  <span class="preview-script">My Dearest My Love,</span>
+                  <span class="preview-sub">Happy New Year 2027</span>
+                </div>
+              </div>
+
+              <!-- Left, Right, Bottom front folds -->
+              <div class="envelope__pocket-left" aria-hidden="true"></div>
+              <div class="envelope__pocket-right" aria-hidden="true"></div>
+              <div class="envelope__pocket-bottom" aria-hidden="true">
+                <div class="envelope__address">
+                  <span class="envelope__to-label">FOR THE QUEEN OF MY HEART</span>
+                  <span class="envelope__to-name">My Love</span>
+                  <span class="envelope__postmark">28 · 08 · 2023 &nbsp;♥&nbsp; 2027</span>
+                </div>
+              </div>
+
+              <!-- Animated Top Flap -->
+              <div class="envelope__flap" aria-hidden="true">
+                <div class="envelope__flap-inner"></div>
+              </div>
+
+              <!-- Rose-Gold Wax Seal Button -->
+              <div class="wax-seal" id="wax-seal" aria-hidden="true">
+                <div class="wax-seal__ring"></div>
+                <div class="wax-seal__crest">
+                  <span class="wax-seal__heart">♥</span>
+                  <span class="wax-seal__initials">Y &amp; M</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="envelope-hint" id="envelope-hint">
+              <span class="envelope-hint__sparkle">✦</span>
+              Tap the wax seal to open your letter
+              <span class="envelope-hint__sparkle">✦</span>
+            </p>
+          </div>
+
+          <!-- Revealed Handwritten Love Letter Stationery -->
+          <article class="letter-paper-shell" id="letter-paper-shell" hidden aria-live="polite">
+            <div class="letter-paper">
+              <div class="letter-paper__gold-frame" aria-hidden="true"></div>
+              <div class="letter-paper__corner letter-paper__corner--tl" aria-hidden="true">❦</div>
+              <div class="letter-paper__corner letter-paper__corner--tr" aria-hidden="true">❦</div>
+              <div class="letter-paper__corner letter-paper__corner--bl" aria-hidden="true">❦</div>
+              <div class="letter-paper__corner letter-paper__corner--br" aria-hidden="true">❦</div>
+
+              <div class="letter-paper__meta">
+                <span class="letter-paper__watermark">Since 28 August 2023</span>
+                <span class="letter-paper__date">New Year · Welcoming 2027</span>
+              </div>
+
+              <!-- Handwritten Type-Ink Body (populated and animated by app.js) -->
+              <div class="letter-body" id="letter-body">
+                <h3 class="letter-salutation" data-handwrite data-delay="180">To My Love,</h3>
+
+                <p class="letter-para" data-handwrite>
+                  As the world counts down the final moments before 2027 begins, my only prayer is simple: may this New Year wrap you in the brightest happiness, gentle mornings, peaceful nights, and every dream your heart quietly holds. Happy New Year 2027, my jaan — my favorite beginning and my favorite forever.
+                </p>
+
+                <p class="letter-para" data-handwrite>
+                  Do you know how extraordinarily special you are to me? Loving you feels like stepping into the softest melody in a crowded room — suddenly everything noisy fades, and only your warmth remains. Your smile lifts my heaviest days, your voice feels like home, and your kindness makes me want to become the very best version of myself every single day.
+                </p>
+
+                <p class="letter-para" data-handwrite>
+                  I still look back at 28 August 2023 with so much gratitude in my chest. That day did not just mark a date on a calendar — it marked the moment my life quietly turned magical. Every laugh we have shared, every late-night talk, every lingering look, and every small memory since 28.08.2023 is folded safely inside my heart like gold.
+                </p>
+
+                <p class="letter-para" data-handwrite>
+                  For 2027, I make you my deepest promises: I promise to choose you with the same wonder on ordinary Tuesdays as on New Year’s Eve. I promise to listen closely, to hold your hand tighter when the road feels uncertain, to celebrate every victory of yours the loudest, and to keep creating a love story worth a thousand lifetimes.
+                </p>
+
+                <div class="letter-closing" data-handwrite>
+                  <p class="letter-closing__wish">Walk into 2027 beside me, always.</p>
+                  <p class="letter-closing__signoff">Forever Yours,</p>
+                  <p class="letter-closing__signature">Yours <span class="letter-heart-flourish">♥</span></p>
+                </div>
+              </div>
+
+              <!-- Fountain Pen Nib Cursor during animation -->
+              <div class="ink-nib-indicator" id="ink-nib-indicator" aria-hidden="true">
+                <span class="ink-nib-indicator__dot"></span>
+                <span class="ink-nib-indicator__text">Writing with love...</span>
+              </div>
+
+              <div class="letter-controls">
+                <button type="button" id="replay-letter-btn" class="btn-ghost-gold">
+                  ↺ Replay Ink Reveal
+                </button>
+                <button type="button" id="instant-letter-btn" class="btn-ghost-gold">
+                  ✦ Reveal Full Letter
+                </button>
+                <a href="#journey-section" class="btn-soft-rose" id="continue-journey-btn">
+                  Continue Our Story ↓
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACT III: OUR BEAUTIFUL JOURNEY SINCE 28.08.2023
+    ======================================================== -->
+    <section id="journey-section" class="section-block journey-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Chapter II · Since 28 · 08 · 2023</span>
+          <h2 class="section-title">Every Second With <em>You</em></h2>
+          <p class="section-subtitle">
+            Time flies when we are laughing, yet every moment with you stays etched forever.
+          </p>
+        </header>
+
+        <!-- Real-Time Relationship Timepiece -->
+        <div class="timepiece-card reveal-item" aria-label="Live duration since August 28, 2023">
+          <div class="timepiece-card__header">
+            <span class="timepiece-badge">OUR LOVE IN REAL TIME · SINCE 28.08.2023</span>
+          </div>
+
+          <div class="timepiece-grid" id="love-counter-grid">
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-years">0</span>
+              <span class="timepiece-unit__label">Years</span>
+            </div>
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-months">0</span>
+              <span class="timepiece-unit__label">Months</span>
+            </div>
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-days">0</span>
+              <span class="timepiece-unit__label">Days</span>
+            </div>
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-hours">00</span>
+              <span class="timepiece-unit__label">Hours</span>
+            </div>
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-minutes">00</span>
+              <span class="timepiece-unit__label">Minutes</span>
+            </div>
+            <div class="timepiece-unit">
+              <span class="timepiece-unit__value" id="cnt-seconds">00</span>
+              <span class="timepiece-unit__label">Seconds</span>
+            </div>
+          </div>
+
+          <p class="timepiece-footnote" id="total-days-note">
+            Calculating every golden day together...
+          </p>
+        </div>
+
+        <!-- Bollywood Cinema Scene Reels -->
+        <div class="scenes-header reveal-item">
+          <h3 class="scenes-title">Scenes From Our Film</h3>
+          <p class="scenes-lead">Tap any scene card to open the memory inside</p>
+        </div>
+
+        <div class="scenes-grid">
+          <article class="scene-card reveal-item" data-scene="1" tabindex="0" role="button" aria-expanded="false">
+            <div class="scene-card__frame">
+              <div class="scene-card__top">
+                <span class="scene-card__reel">SCENE I</span>
+                <span class="scene-card__date">28 · 08 · 2023</span>
+              </div>
+              <div class="scene-card__emblem" aria-hidden="true">✦</div>
+              <h4 class="scene-card__heading">The Day Our Story Began</h4>
+              <p class="scene-card__preview">
+                Like the opening violin note of a classic love story, everything felt unmistakably different once you walked in.
+              </p>
+              <div class="scene-card__secret">
+                <p>
+                  On 28 August 2023, fate didn’t make a loud announcement — it just smiled and wrote your name next to mine. Looking back, it was the luckiest chapter of my life.
+                </p>
+              </div>
+              <span class="scene-card__cue">Tap to read the memory ▾</span>
+            </div>
+          </article>
+
+          <article class="scene-card reveal-item" data-scene="2" tabindex="0" role="button" aria-expanded="false">
+            <div class="scene-card__frame">
+              <div class="scene-card__top">
+                <span class="scene-card__reel">SCENE II</span>
+                <span class="scene-card__date">UNFORGETTABLE MEMORIES</span>
+              </div>
+              <div class="scene-card__emblem" aria-hidden="true">♥</div>
+              <h4 class="scene-card__heading">Hours That Felt Like Heartbeats</h4>
+              <p class="scene-card__preview">
+                Endless conversations, shared glances, and the kind of laughter that makes the whole world disappear.
+              </p>
+              <div class="scene-card__secret">
+                <p>
+                  Some memories shine in bright lights; ours glow softly in quiet check-ins, inside jokes only we understand, and the peace of knowing you are always on my side.
+                </p>
+              </div>
+              <span class="scene-card__cue">Tap to read the memory ▾</span>
+            </div>
+          </article>
+
+          <article class="scene-card reveal-item" data-scene="3" tabindex="0" role="button" aria-expanded="false">
+            <div class="scene-card__frame">
+              <div class="scene-card__top">
+                <span class="scene-card__reel">SCENE III</span>
+                <span class="scene-card__date">ENDLESS LOVE</span>
+              </div>
+              <div class="scene-card__emblem" aria-hidden="true">✧</div>
+              <h4 class="scene-card__heading">My Safe Haven In Every Storm</h4>
+              <p class="scene-card__preview">
+                When life gets heavy, just hearing “My Love” or your voice brings stillness back to my soul.
+              </p>
+              <div class="scene-card__secret">
+                <p>
+                  Thank you for being gentle with my heart, patient with my flaws, and fiercely warm in a world that rushes too fast. Being loved by you is my favorite miracle.
+                </p>
+              </div>
+              <span class="scene-card__cue">Tap to read the memory ▾</span>
+            </div>
+          </article>
+
+          <article class="scene-card reveal-item" data-scene="4" tabindex="0" role="button" aria-expanded="false">
+            <div class="scene-card__frame">
+              <div class="scene-card__top">
+                <span class="scene-card__reel">SCENE IV</span>
+                <span class="scene-card__date">2027 &amp; BEYOND</span>
+              </div>
+              <div class="scene-card__emblem" aria-hidden="true">♾</div>
+              <h4 class="scene-card__heading">A Future Painted In Gold</h4>
+              <p class="scene-card__preview">
+                Everything we have lived since 2023 is only our prologue — our brightest chapters are waiting in 2027.
+              </p>
+              <div class="scene-card__secret">
+                <p>
+                  More adventures, more midnight talks, more dreams fulfilled side by side. Wherever 2027 takes us, I only ever want the seat right next to yours.
+                </p>
+              </div>
+              <span class="scene-card__cue">Tap to read the memory ▾</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACT IV: INTERACTIVE CONSTELLATION OF 2027 PROMISES
+    ======================================================== -->
+    <section id="constellation-section" class="section-block constellation-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <span class="section-kicker">Chapter III · Written In Our Sky</span>
+          <h2 class="section-title">Six Promises For <em>Our 2027</em></h2>
+          <p class="section-subtitle">
+            Tap each golden star to illuminate our constellation and unlock a secret promise.
+          </p>
+        </header>
+
+        <div class="constellation-board reveal-item" id="constellation-board">
+          <div class="constellation-stage">
+            <!-- SVG connecting heart constellation lines -->
+            <svg class="constellation-lines" id="constellation-lines" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <line class="c-edge" data-edge="0-1" x1="500" y1="150" x2="290" y2="115" />
+              <line class="c-edge" data-edge="1-2" x1="290" y1="115" x2="170" y2="275" />
+              <line class="c-edge" data-edge="2-3" x1="170" y1="275" x2="500" y2="445" />
+              <line class="c-edge" data-edge="3-4" x1="500" y1="445" x2="830" y2="275" />
+              <line class="c-edge" data-edge="4-5" x1="830" y1="275" x2="710" y2="115" />
+              <line class="c-edge" data-edge="5-0" x1="710" y1="115" x2="500" y2="150" />
+            </svg>
+
+            <!-- 6 Interactive Star Nodes arranged in a heart silhouette on desktop, clean grid on small phones -->
+            <div class="constellation-stars" id="constellation-stars">
+              <button type="button" class="star-node star-node--0" data-star="0" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">✦</span></span>
+                <span class="star-node__title">Presence</span>
+              </button>
+              <button type="button" class="star-node star-node--1" data-star="1" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">✦</span></span>
+                <span class="star-node__title">Laughter</span>
+              </button>
+              <button type="button" class="star-node star-node--2" data-star="2" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">✦</span></span>
+                <span class="star-node__title">Patience</span>
+              </button>
+              <button type="button" class="star-node star-node--3" data-star="3" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">♥</span></span>
+                <span class="star-node__title">Devotion</span>
+              </button>
+              <button type="button" class="star-node star-node--4" data-star="4" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">✦</span></span>
+                <span class="star-node__title">Adventure</span>
+              </button>
+              <button type="button" class="star-node star-node--5" data-star="5" aria-pressed="false">
+                <span class="star-node__orb"><span class="star-node__core">✦</span></span>
+                <span class="star-node__title">Forever</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Promise Reveal Plaque -->
+          <div class="promise-plaque" id="promise-plaque" aria-live="polite">
+            <span class="promise-plaque__counter" id="promise-counter">0 of 6 stars illuminated</span>
+            <h3 class="promise-plaque__title" id="promise-title">Touch a Star Above ✨</h3>
+            <p class="promise-plaque__body" id="promise-body">
+              Each star holds a vow from Yours to My Love for every day of 2027.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         ACT V: HAPPY NEW YEAR 2027 GRAND FINALE & SKY LANTERN
+    ======================================================== -->
+    <section id="finale-section" class="section-block finale-section">
+      <div class="container">
+        <div class="finale-card reveal-item">
+          <span class="section-kicker">Grand Finale · Midnight 2027</span>
+
+          <!-- Dynamic Countdown / Celebration Status -->
+          <div class="newyear-banner" id="newyear-banner">
+            <div class="newyear-countdown" id="newyear-countdown">
+              <span class="newyear-countdown__label">COUNTING DOWN TO OUR 2027</span>
+              <div class="newyear-countdown__clock" id="ny-clock">00 : 00 : 00</div>
+            </div>
+            <h2 class="finale-title">
+              Happy New Year <span class="finale-year">2027</span>, <em>My Love</em>
+            </h2>
+          </div>
+
+          <p class="finale-poetic">
+            May this year bring us closer than ever, fill our days with gentle magic, and turn every unspoken wish of yours into reality. You are my today, my 2027, and every tomorrow after.
+          </p>
+
+          <!-- Interactive Sky Lantern Wish -->
+          <div class="lantern-box">
+            <label for="wish-input" class="lantern-box__label">
+              Write a wish for us in 2027 and release a golden sky lantern ✨
+            </label>
+            <div class="lantern-box__row">
+              <input
+                type="text"
+                id="wish-input"
+                class="lantern-input"
+                maxlength="80"
+                placeholder="e.g., Endless smiles, health & a lifetime together..."
+              />
+              <button type="button" id="release-lantern-btn" class="btn-luxe-small">
+                Release Lantern 🏮
+              </button>
+            </div>
+            <p class="lantern-feedback" id="lantern-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="finale-actions">
+            <button type="button" id="celebrate-fireworks-btn" class="btn-luxe-cta btn-luxe-cta--compact">
+              <span class="btn-luxe-cta__glow" aria-hidden="true"></span>
+              <span class="btn-luxe-cta__shimmer" aria-hidden="true"></span>
+              <span class="btn-luxe-cta__label">Celebrate 2027 Fireworks 🎆</span>
+            </button>
+            <button type="button" id="replay-intro-btn" class="btn-ghost-gold">
+              ↺ Replay From Beginning
+            </button>
+          </div>
+
+          <footer class="love-signature-footer">
+            <div class="love-signature-footer__divider" aria-hidden="true">
+              <span></span><i>♥</i><span></span>
+            </div>
+            <p class="love-signature-footer__signoff">Forever Yours,</p>
+            <p class="love-signature-footer__name">Yours</p>
+            <p class="love-signature-footer__date">28 · 08 · 2023 &nbsp;—&nbsp; Infinite New Years Ahead</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="audio.js"></script>
+  <script defer src="canvas.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
